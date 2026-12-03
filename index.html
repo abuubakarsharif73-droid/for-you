@@ -3,162 +3,853 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#170b16" />
-    <title>Barua kutoka moyoni</title>
-    <link rel="stylesheet" href="css/style.css">
+    <meta name="theme-color" content="#210d1c" />
+    <title>Kwa Ajili Yako — I Love You</title>
+    <style>
+      :root {
+        --night: #160914;
+        --wine: #351326;
+        --rose: #f2a9c2;
+        --pink: #ffcad9;
+        --cream: #fff5ee;
+        --gold: #e7c58d;
+        --muted: #d9bac8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--night);
+        color: var(--cream);
+        font-family: Georgia, "Times New Roman", serif;
+        overflow-x: hidden;
+      }
+      button {
+        font: inherit;
+      }
+      .glow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: -1;
+        background:
+          radial-gradient(
+            circle at 15% 15%,
+            rgba(204, 89, 139, 0.18),
+            transparent 32%
+          ),
+          radial-gradient(
+            circle at 85% 70%,
+            rgba(116, 42, 91, 0.22),
+            transparent 35%
+          );
+      }
+      .hero {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 80px 22px;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background:
+          linear-gradient(
+            120deg,
+            rgba(19, 7, 17, 0.84),
+            rgba(53, 17, 42, 0.52),
+            rgba(16, 7, 15, 0.85)
+          ),
+          url("a1.webp") center/cover;
+      }
+      .hero:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(
+          ellipse,
+          transparent 15%,
+          rgba(10, 3, 9, 0.55) 100%
+        );
+      }
+      .topline {
+        position: absolute;
+        top: 25px;
+        left: 0;
+        width: 100%;
+        padding: 0 7%;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        color: #f5d8e3;
+        font:
+          10px Arial,
+          sans-serif;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+      .hero-inner {
+        max-width: 850px;
+        animation: rise 1.2s ease both;
+      }
+      .eyebrow {
+        color: var(--gold);
+        font:
+          11px Arial,
+          sans-serif;
+        letter-spacing: 0.36em;
+        text-transform: uppercase;
+      }
+      h1 {
+        font-size: clamp(3.3rem, 10vw, 7.5rem);
+        font-weight: 400;
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+        margin: 22px 0;
+      }
+      h1 em {
+        display: block;
+        color: var(--pink);
+        font-weight: 400;
+      }
+      .hero p {
+        max-width: 620px;
+        margin: 0 auto;
+        color: #f7e7ed;
+        font:
+          15px/1.9 Arial,
+          sans-serif;
+      }
+      .scroll {
+        display: inline-block;
+        margin-top: 40px;
+        padding: 14px 22px;
+        border: 1px solid rgba(255, 202, 217, 0.65);
+        color: var(--cream);
+        text-decoration: none;
+        font:
+          10px Arial,
+          sans-serif;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        transition: 0.3s;
+      }
+      .scroll:hover {
+        background: var(--pink);
+        color: #311226;
+        transform: translateY(-3px);
+      }
+      section {
+        padding: 95px 20px;
+      }
+      .heading {
+        text-align: center;
+        margin: 0 auto 42px;
+        max-width: 700px;
+      }
+      .heading small {
+        color: var(--gold);
+        font:
+          10px Arial,
+          sans-serif;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+      }
+      .heading h2 {
+        font-size: clamp(2.2rem, 5vw, 4rem);
+        font-weight: 400;
+        margin: 13px 0;
+      }
+      .heading p {
+        font:
+          14px/1.8 Arial,
+          sans-serif;
+        color: var(--muted);
+      }
+      .jars-section {
+        background: linear-gradient(180deg, #1b0b18, #321329 55%, #1a0b17);
+      }
+      .jars {
+        max-width: 1000px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+      .jar-card {
+        min-height: 280px;
+        border: 1px solid rgba(255, 202, 217, 0.2);
+        background: rgba(255, 255, 255, 0.045);
+        border-radius: 22px;
+        padding: 25px 16px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: 0.35s;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+      }
+      .jar-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(255, 202, 217, 0.7);
+        box-shadow: 0 20px 55px #08030966;
+      }
+      .jar {
+        width: 105px;
+        height: 135px;
+        border: 3px solid #f7d9e4;
+        border-top: 0;
+        border-radius: 10px 10px 22px 22px;
+        position: relative;
+        margin: 18px auto 15px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+        box-shadow: inset 0 0 15px #fff2;
+      }
+      .jar:before {
+        content: "";
+        position: absolute;
+        top: -8px;
+        left: 9px;
+        right: 9px;
+        height: 13px;
+        border: 3px solid #f7d9e4;
+        border-radius: 6px;
+        background: #5b2947;
+        z-index: 2;
+      }
+      .liquid {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 0;
+        background: linear-gradient(180deg, #ffb3ce, #e94f91);
+        transition: height 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+        border-radius: 35% 35% 0 0;
+      }
+      .jar-card.filled .liquid {
+        height: 82%;
+      }
+      .jar-heart {
+        position: absolute;
+        z-index: 1;
+        left: 50%;
+        top: 54%;
+        transform: translate(-50%, -50%);
+        font-size: 30px;
+        color: #fff;
+        opacity: 0.25;
+        transition: 0.6s;
+      }
+      .jar-card.filled .jar-heart {
+        opacity: 1;
+        animation: beat 0.8s infinite;
+      }
+      .jar-title {
+        font-size: 1.2rem;
+        color: var(--pink);
+        margin: 4px 0;
+      }
+      .jar-hint {
+        font:
+          11px Arial,
+          sans-serif;
+        color: #d9bac8;
+        letter-spacing: 0.08em;
+      }
+      .jar-message {
+        min-height: 25px;
+        margin-top: 12px;
+        color: #fff;
+        font-size: 1.05rem;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: 0.4s;
+      }
+      .jar-card.filled .jar-message {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .jar-card.filled .jar-hint {
+        opacity: 0.55;
+      }
+      .gallery {
+        background: #100811;
+      }
+      .slider {
+        width: min(1100px, 100%);
+        margin: auto;
+        position: relative;
+        padding: 18px 0 8px;
+      }
+      .slide-viewport {
+        width: 100%;
+        overflow: hidden;
+        padding: 24px 0 32px;
+      }
+      .slide-track {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        transition: transform 0.75s cubic-bezier(0.2, 0.75, 0.25, 1);
+        will-change: transform;
+      }
+      .photo-card {
+        flex: 0 0 clamp(245px, 68vw, 590px);
+        padding: 12px 12px 18px;
+        border: 1px solid #f2a9c255;
+        border-radius: 20px;
+        background: linear-gradient(145deg, #fff8f2, #f0d9e3);
+        box-shadow: 0 22px 55px #0008;
+        transform: scale(0.82) rotate(-1deg);
+        opacity: 0.55;
+        transition:
+          transform 0.75s ease,
+          opacity 0.75s ease,
+          box-shadow 0.75s ease;
+      }
+      .photo-card:nth-child(even) {
+        transform: scale(0.82) rotate(1deg);
+      }
+      .photo-card.active {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+        box-shadow: 0 28px 70px #000a;
+      }
+      .photo-card img {
+        display: block;
+        width: 100%;
+        height: clamp(260px, 48vw, 490px);
+        object-fit: contain;
+        object-position: center;
+        background: linear-gradient(135deg, #2a1424, #120912);
+        border-radius: 12px;
+      }
+      .photo-card figcaption {
+        padding: 15px 8px 2px;
+        text-align: center;
+        color: #51253c;
+        font-size: clamp(1rem, 2.4vw, 1.35rem);
+        line-height: 1.45;
+        min-height: 55px;
+      }
+      .photo-card .photo-number {
+        display: block;
+        margin-top: 7px;
+        color: #a36d84;
+        font:
+          9px Arial,
+          sans-serif;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+      }
+      .slider-controls {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 18px;
+        padding: 8px 0 4px;
+      }
+      .circle-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid #f2a9c288;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+        font-size: 20px;
+        transition: 0.25s;
+      }
+      .circle-btn:hover {
+        background: var(--pink);
+        color: #29101e;
+      }
+      .dots {
+        display: flex;
+        gap: 8px;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border: 0;
+        border-radius: 50%;
+        background: #8b6578;
+        padding: 0;
+        cursor: pointer;
+      }
+      .dot.active {
+        background: var(--pink);
+        transform: scale(1.5);
+      }
+      .letter-section {
+        background: linear-gradient(145deg, #2c1023, #170a15);
+        text-align: center;
+      }
+      .letter {
+        max-width: 760px;
+        margin: auto;
+        padding: clamp(30px, 7vw, 65px);
+        background: linear-gradient(135deg, #fff8f1, #f3dce2);
+        color: #321725;
+        box-shadow: 0 25px 80px #0006;
+        position: relative;
+      }
+      .letter:before,
+      .letter:after {
+        content: "";
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        border-color: #b77e8e;
+        border-style: solid;
+      }
+      .letter:before {
+        top: 13px;
+        left: 13px;
+        border-width: 1px 0 0 1px;
+      }
+      .letter:after {
+        right: 13px;
+        bottom: 13px;
+        border-width: 0 1px 1px 0;
+      }
+      .letter-tag {
+        font:
+          10px Arial,
+          sans-serif;
+        letter-spacing: 0.25em;
+        color: #9d647b;
+        text-transform: uppercase;
+      }
+      .letter p {
+        font-size: clamp(1.25rem, 3.5vw, 1.9rem);
+        line-height: 1.65;
+        margin: 28px 0;
+      }
+      .letter button {
+        background: #5b2342;
+        color: white;
+        border: 0;
+        padding: 13px 22px;
+        cursor: pointer;
+        letter-spacing: 0.08em;
+      }
+      .letter button:hover {
+        background: #9c3e6b;
+      }
+      .closing {
+        text-align: center;
+        background: #100811;
+        padding: 90px 20px 65px;
+      }
+      .closing h2 {
+        font-size: clamp(2.5rem, 7vw, 5rem);
+        font-weight: 400;
+        margin: 0 0 18px;
+      }
+      .closing h2 span {
+        color: var(--pink);
+      }
+      .closing p {
+        max-width: 550px;
+        margin: auto;
+        color: var(--muted);
+        font:
+          14px/1.9 Arial,
+          sans-serif;
+      }
+      footer {
+        text-align: center;
+        padding: 22px;
+        color: #a58b9a;
+        background: #0b050b;
+        font:
+          10px Arial,
+          sans-serif;
+        letter-spacing: 0.2em;
+      }
+      .float-heart {
+        position: fixed;
+        bottom: -30px;
+        z-index: 10;
+        pointer-events: none;
+        color: #ffb5cf;
+        animation: floatUp linear forwards;
+        text-shadow: 0 0 12px #ff9ac2;
+      }
+      .burst {
+        position: fixed;
+        z-index: 20;
+        pointer-events: none;
+        color: #ffd0df;
+        font-size: 20px;
+        animation: burst 1.1s ease-out forwards;
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(25px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes beat {
+        50% {
+          transform: translate(-50%, -50%) scale(1.25);
+        }
+      }
+      @keyframes floatUp {
+        to {
+          transform: translateY(-110vh) rotate(35deg);
+          opacity: 0;
+        }
+      }
+      @keyframes burst {
+        to {
+          transform: translate(var(--x), var(--y)) scale(0.2) rotate(100deg);
+          opacity: 0;
+        }
+      }
+      @media (max-width: 700px) {
+        .topline {
+          font-size: 8px;
+          letter-spacing: 0.12em;
+          padding: 0 5%;
+        }
+        .jars {
+          grid-template-columns: 1fr;
+          max-width: 390px;
+        }
+        .jar-card {
+          min-height: 245px;
+        }
+        section {
+          padding: 75px 17px;
+        }
+        .hero {
+          background-position: 55% center;
+        }
+        .slide-track {
+          gap: 14px;
+        }
+        .photo-card {
+          flex-basis: 82vw;
+          padding: 9px 9px 14px;
+        }
+        .photo-card img {
+          height: clamp(260px, 72vw, 420px);
+        }
+        .slide-viewport {
+          padding: 18px 0 26px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div class="grain" aria-hidden="true"></div>
+    <div class="glow"></div>
     <header class="hero">
       <div class="topline">
-        <span>Maneno ya moyoni</span><span class="rule"></span
-        ><span>Barua ya upendo</span>
+        <span>Ujumbe wa moyo wangu kwako my d</span><span></span>
       </div>
-      <div class="hero-content">
-        <div class="overline">Kwa mtu aliyeifanya dunia yangu iwe na maana</div>
-        <h1>Kuna uzuri <em>katika kuwa nawe.</em></h1>
-        <p class="hero-sub">
-          Si kila hisia inaweza kuelezwa kwa maneno, lakini leo nimejaribu
-          kuziweka baadhi yake hapa, ili moyo wako usome kile ambacho wangu
-          umekuwa ukisema kimyakimya.
+      <div class="hero-inner">
+        <div class="eyebrow">
+          Kuna mtu mmoja wa pekee sana kwangu ambaye ni wewe
+        </div>
+        <h1>Wewe ni <em>furaha yangu na fraha ya moyo wangu.</em></h1>
+        <p>
+          Kama tabasamu lako lingekuwa umeme, basi ungekuwa umenikatia bili ya
+          TANESCO ya maisha yangu yote. Lakini bado ningekuomba usizime — maana
+          moyo wangu umekuzoea!
         </p>
-        <a class="scroll-cue" href="#barua"
-          ><span></span> Fungua barua yangu <span></span
-        ></a>
+        <a class="scroll" href="#makopo">Fungua zawadi yako kipenzi</a>
       </div>
     </header>
 
     <main>
-      <section class="letter-section" id="barua">
-        <div class="section-heading">
-          <small>Maneno niliyoyatunza kwa ajili yako</small>
-          <h2>Barua kutoka moyoni</h2>
+      <section class="jars-section" id="makopo">
+        <div class="heading">
+          <small>Gusa kila kikopo my d</small>
+          <h2>Vikopo viliyojaa mapenzi na upendo kwa ajiliyako</h2>
+          <p>
+            Kila kikopo kimehifadhi ujumbe wake. kiguse, kijaze mapenzi, halafu
+            uone kinachotokea my d.
+          </p>
         </div>
-        <div class="letter-wrap">
-          <article class="letter">
-            <div class="letter-top">
-              <span>Kwa moyo wangu wa dhati</span>
-              <span class="letter-mark" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <path
-                    d="M12 21s-8.5-5.1-8.5-11.2A4.8 4.8 0 0 1 12 7.1a4.8 4.8 0 0 1 8.5 2.7C20.5 15.9 12 21 12 21z"
-                  />
-                </svg>
-              </span>
+        <div class="jars">
+          <button
+            class="jar-card"
+            type="button"
+            aria-label="Jaza kopo la kwanza"
+          >
+            <span class="jar-title">Kikopo cha kwanza</span
+            ><span class="jar"
+              ><span class="liquid"></span
+              ><span class="jar-heart">♥</span></span
+            >
+            <span class="jar-hint">Gusa hapa kulijaza</span
+            ><span class="jar-message">I LOVE YOU ARAFA</span>
+          </button>
+          <button class="jar-card" type="button" aria-label="Jaza kopo la pili">
+            <span class="jar-title">Kikopo cha pili</span
+            ><span class="jar"
+              ><span class="liquid"></span
+              ><span class="jar-heart">♥</span></span
+            >
+            <span class="jar-hint">Gusa hapa kulijaza</span
+            ><span class="jar-message">NAKUPENDA SANA MAMAA</span>
+          </button>
+          <button class="jar-card" type="button" aria-label="Jaza kopo la tatu">
+            <span class="jar-title">Kikopo cha tatu</span
+            ><span class="jar"
+              ><span class="liquid"></span
+              ><span class="jar-heart">♥</span></span
+            >
+            <span class="jar-hint">Gusa hapa kulijaza</span
+            ><span class="jar-message"
+              >WEWE NI WANGU WA MOYO na ITABAKI HIVYO TU SIKU ZOTE LOVE
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <section class="gallery" id="picha">
+        <div class="heading">
+          <small>Kumbukumbu nzuri za urembo wako my d</small>
+          <h2>tabasamu langu</h2>
+          <!-- <p>Picha zinabadilika zenyewe kwa mwendo laini. Unaweza pia kutumia mishale kubadilisha picha.</p> -->
+        </div>
+        <div class="slider">
+          <div class="slide-viewport" id="slideViewport">
+            <div class="slide-track" id="slideTrack">
+              <figure class="photo-card">
+                <img src="a1.webp" alt="Picha ya kumbukumbu ya kwanza" />
+                <figcaption>
+                  Kila picha ina hadithi yake, na wewe ni sehemu nzuri ya
+                  hadithi yangu.<span class="photo-number">Kumbukumbu 01</span>
+                </figcaption>
+              </figure>
+              <figure class="photo-card">
+                <img src="a2.webp" alt="Picha ya kumbukumbu ya pili" />
+                <figcaption>
+                  Nikikuona, hata siku ya Jumatatu inakuwa kama Ijumaa.<span
+                    class="photo-number"
+                    >Kumbukumbu 02</span
+                  >
+                </figcaption>
+              </figure>
+              <figure class="photo-card">
+                <img src="a3.webp" alt="Picha ya kumbukumbu ya tatu" />
+                <figcaption>
+                  Tabasamu lako lina nguvu kuliko alarm — linaweza kuniamsha
+                  moyo.<span class="photo-number">Kumbukumbu 03</span>
+                </figcaption>
+              </figure>
+              <figure class="photo-card">
+                <img src="a4.webp" alt="Picha ya kumbukumbu ya nne" />
+                <figcaption>
+                  Wewe ni notification ninayotamani isipotee kamwe.<span
+                    class="photo-number"
+                    >Kumbukumbu 04</span
+                  >
+                </figcaption>
+              </figure>
+              <figure class="photo-card">
+                <img src="a5.webp" alt="Picha ya kumbukumbu ya tano" />
+                <figcaption>
+                  Kama ningechagua tena, ningekuchagua wewe. Bila hata kusoma
+                  terms and conditions!<span class="photo-number"
+                    >Kumbukumbu 05</span
+                  >
+                </figcaption>
+              </figure>
             </div>
-            <div class="message-area">
-              <div>
-                <div class="message-number" id="messageNumber">
-                  BARUA 01 — 12
-                </div>
-                <p class="message animate" id="message" aria-live="polite">
-                  Kama ningekuwa na nafasi ya kuchagua sehemu moja ya kupumzika
-                  kila ninapochoka na dunia, ningechagua kuwa karibu nawe. Maana
-                  kwangu, wewe si mtu tu ninayempenda; wewe ni utulivu ambao
-                  moyo wangu huutafuta.
-                </p>
-                <div class="signoff">Wako, kwa upendo wa kweli</div>
-              </div>
-            </div>
-          </article>
-          <div class="controls">
-            <button class="btn" id="prev" type="button">Barua iliyopita</button>
-            <button class="btn main" id="next" type="button">
-              Soma ujumbe mwingine
+          </div>
+          <div class="slider-controls">
+            <button
+              class="circle-btn"
+              id="prevSlide"
+              aria-label="Picha iliyopita"
+            >
+              ‹
             </button>
-            <button class="btn" id="random" type="button">
-              Nipe wa kushtukiza
+            <div class="dots" id="dots"></div>
+            <button
+              class="circle-btn"
+              id="nextSlide"
+              aria-label="Picha inayofuata"
+            >
+              ›
             </button>
           </div>
         </div>
       </section>
 
-      <section class="photo-section">
-        <div
-          class="photo"
-          role="img"
-          aria-label="Picha ya familia yenye upendo na ukaribu"
-        ></div>
-        <div class="photo-copy">
-          <small>Kitu ninachotamani ujue</small>
-          <h2>Upendo si maneno pekee. Ni namna ya kukuthamini kila siku.</h2>
-          <p>
-            Nataka uwe huru kuwa wewe mwenyewe unapokuwa nami. Nataka
-            tusikilize, tujifunze, tusamehe na tuendelee kujenga kitu kizuri kwa
-            subira na heshima.
-          </p>
+      <section class="letter-section">
+        <div class="heading">
+          <small>Ujumbe maalum</small>
+          <h2>Kitu nataka ujue</h2>
         </div>
+        <article class="letter">
+          <div class="letter-tag">Barua ndogo kutoka moyoni</div>
+          <p id="loveMessage">
+            Nakupenda si kwa sababu kila kitu ni rahisi, bali kwa sababu hata
+            siku zikiwa ngumu, bado uwepo wako unanifanya nitamani kutabasamu.
+          </p>
+          <button id="newMessage" type="button">Nipe ujumbe mwingine</button>
+        </article>
       </section>
 
       <section class="closing">
-        <div class="ornament">— ♥ —</div>
-        <h2>Asante kwa kuwa sehemu ya maisha yangu.</h2>
+        <h2>I choose <span>you.</span></h2>
         <p>
-          Ikiwa kuna jambo moja ningependa ulitunze moyoni, ni hili: uwepo wako
-          una thamani kubwa kuliko unavyoweza kufikiria.
+          Na kama mapenzi yangekuwa mtihani, ningekuwa narudia mwaka na paper
+          kila siku — si kwa sababu sijui majibu, bali kwa sababu nataka muda
+          zaidi wa kuwa karibu nawe. Nakupenda sna!
         </p>
       </section>
     </main>
-    <footer>Imeandikwa kwa upendo, kutoka moyoni</footer>
+    <footer>
+      it's all for you my love <br />
+      ARAFA
+    </footer>
 
     <script>
-      const messages = [
-        "Kama ningekuwa na nafasi ya kuchagua sehemu moja ya kupumzika kila ninapochoka na dunia, ningechagua kuwa karibu nawe. Maana kwangu, wewe si mtu tu ninayempenda; wewe ni utulivu ambao moyo wangu huutafuta.",
-        "Kuna watu wanaopita kwenye maisha yetu na kuacha kumbukumbu. Lakini wewe umefanya zaidi ya hapo: umeifanya mioyo yangu iwe na sababu mpya ya kutabasamu kila ninapokukumbuka.",
-        "Ningependa nikupende kwa namna ambayo hata siku ambazo hujisikii vizuri, bado utakumbuka kuwa unathaminiwa. Si kwa uzuri wa siku zako pekee, bali kwa kila hali yako.",
-        "Sihitaji dunia nzima ijue ninavyokupenda. Inanitosha wewe kujua kwamba ndani ya moyo wangu una nafasi ambayo haiwezi kuchukuliwa na mtu mwingine.",
-        "Kama ningekuwa na uwezo wa kukupa zawadi moja isiyoisha, ningekupa nafasi ya kujiona kwa macho yangu. Labda hapo ungeelewa kwa nini uwepo wako ni wa thamani kiasi hiki kwangu.",
-        "Ninapofikiria kesho, sitafuti maisha yasiyo na changamoto. Natamani tu tuwe na moyo wa kushikana mikono, kuzungumza kwa ukweli na kuchagua kuelewana hata mambo yanapokuwa magumu.",
-        "Tabasamu lako ni jambo dogo machoni pa dunia, lakini kwangu linaweza kuwa sababu kubwa ya siku kuwa nzuri. Kuna uzuri wa kipekee ndani yako ambao maneno yangu hayawezi kuumaliza.",
-        "Nataka uwe na uhakika kwamba sitaki kuwa mtu wa kukupa ahadi nzuri tu. Nataka matendo yangu yawe ushahidi wa heshima, uaminifu na upendo ninaokuhifadhia.",
-        "Umbali unaweza kututenganisha kwa muda, majukumu yanaweza kutufanya tuwe na shughuli nyingi, lakini mawazo yangu mazuri kuhusu wewe hayapotei kwa sababu ya siku yenye pilikapilika.",
-        "Kila ninapokujua zaidi, najifunza kuwa upendo si kutafuta mtu mkamilifu. Ni kujifunza kumwelewa mtu, kumheshimu na kuendelea kumchagua kwa moyo wa dhati.",
-        "Ningependa tuwe na kumbukumbu nyingi za kucheka, mazungumzo marefu, ndoto tunazojenga pamoja na nyakati ambazo tutatazamana na kujua kuwa tulifanya vizuri kutokukata tamaa.",
-        "Na kama leo hujaambiwa, basi niseme mimi: wewe ni wa thamani, unastahili furaha, unastahili heshima, na unatakiwa kupendwa bila kupoteza utu wako.",
-      ];
+      // Kopo likiguswa linajaa na kuonyesha ujumbe wake.
+      document.querySelectorAll(".jar-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          card.classList.toggle("filled");
+          const rect = card.getBoundingClientRect();
+          for (let i = 0; i < 9; i++) {
+            const heart = document.createElement("span");
+            heart.className = "burst";
+            heart.textContent = "♥";
+            heart.style.left = rect.left + rect.width / 2 + "px";
+            heart.style.top = rect.top + rect.height / 2 + "px";
+            heart.style.setProperty("--x", Math.random() * 180 - 90 + "px");
+            heart.style.setProperty("--y", Math.random() * -150 - 20 + "px");
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 1200);
+          }
+        });
+      });
 
-      let index = 0;
-      const message = document.getElementById("message");
-      const number = document.getElementById("messageNumber");
+      // Slideshow ya makadi: kila picha iko kwenye kikadi chake.
+      const track = document.getElementById("slideTrack");
+      const viewport = document.getElementById("slideViewport");
+      const cards = [...track.querySelectorAll(".photo-card")];
+      const dots = document.getElementById("dots");
+      let slide = 0;
 
-      function displayMessage(nextIndex) {
-        index = (nextIndex + messages.length) % messages.length;
-        message.classList.remove("animate");
-        void message.offsetWidth;
-        message.textContent = messages[index];
-        message.classList.add("animate");
-        number.textContent = `BARUA ${String(index + 1).padStart(2, "0")} — ${messages.length}`;
+      cards.forEach((card, i) => {
+        const img = card.querySelector("img");
+        img.addEventListener("error", () => {
+          img.alt =
+            "Picha " +
+            (i + 1) +
+            " haijapatikana. Hakikisha a" +
+            (i + 1) +
+            ".webp ipo pamoja na index.html.";
+        });
+        const dot = document.createElement("button");
+        dot.className = "dot" + (i === 0 ? " active" : "");
+        dot.setAttribute("aria-label", "Nenda kwenye picha " + (i + 1));
+        dot.addEventListener("click", () => showSlide(i));
+        dots.appendChild(dot);
+      });
+
+      function showSlide(next) {
+        slide = (next + cards.length) % cards.length;
+        cards.forEach((card, i) =>
+          card.classList.toggle("active", i === slide),
+        );
+        [...dots.children].forEach((dot, i) =>
+          dot.classList.toggle("active", i === slide),
+        );
+        const activeCard = cards[slide];
+        const offset =
+          viewport.clientWidth / 2 -
+          activeCard.offsetLeft -
+          activeCard.offsetWidth / 2;
+        track.style.transform = `translateX(${offset}px)`;
       }
 
       document
-        .getElementById("next")
-        .addEventListener("click", () => displayMessage(index + 1));
+        .getElementById("prevSlide")
+        .addEventListener("click", () => showSlide(slide - 1));
       document
-        .getElementById("prev")
-        .addEventListener("click", () => displayMessage(index - 1));
-      document.getElementById("random").addEventListener("click", () => {
-        let pick;
+        .getElementById("nextSlide")
+        .addEventListener("click", () => showSlide(slide + 1));
+      window.addEventListener("resize", () => showSlide(slide));
+      cards.forEach((card, i) =>
+        card.addEventListener("click", () => showSlide(i)),
+      );
+      window.addEventListener("load", () => showSlide(0));
+      let slideshow = setInterval(() => showSlide(slide + 1), 4500);
+
+      const loveMessages = [
+        "Nakupenda kuliko simu inavyopenda chaji. Ukiwa mbali, moyo wangu unaingia low battery!",
+        "Wewe ni password ya furaha yangu. Nikikuwaza tu, moyo unafunguka bila fingerprint.",
+        "Kama ningekuwa Google, wewe ungekuwa search result yangu ya kwanza kila siku.",
+        "Ningekununulia dunia nzima, lakini kwa sasa naomba nikununulie chips na kuku kwanza.",
+        "Tabasamu lako ni hatari. Kila nikiliona nasahau nilichokuwa nataka kusema.",
+        "Nakupenda kwa dhati. Hata ukichukua remote na kubadilisha channel, bado nitakupenda… ila turudishe kwenye nilichokuwa naangalia!",
+        "Wewe ni kama Wi-Fi yenye signal full. Ukiwa karibu, kila kitu ndani yangu kina-connect.",
+        "Kama mapenzi ni kazi, basi niko overtime bila kulalamika — na mshahara wangu ni tabasamu lako.",
+        "Sihitaji uwe mkamilifu. Nahitaji tu tuendelee kucheka, kuheshimiana na kuchaguana kila siku.",
+        "Nimejaribu kukutoa mawazoni, lakini moyo umesema: “Huyo ni favorite contact, usimblock!”",
+      ];
+      let messageIndex = -1;
+      document.getElementById("newMessage").addEventListener("click", () => {
+        let next;
         do {
-          pick = Math.floor(Math.random() * messages.length);
-        } while (pick === index);
-        displayMessage(pick);
+          next = Math.floor(Math.random() * loveMessages.length);
+        } while (next === messageIndex);
+        messageIndex = next;
+        const p = document.getElementById("loveMessage");
+        p.animate(
+          [
+            { opacity: 0, transform: "translateY(12px)" },
+            { opacity: 1, transform: "translateY(0)" },
+          ],
+          { duration: 550 },
+        );
+        p.textContent = loveMessages[messageIndex];
       });
 
-      // Petals are subtle decorative shapes, not emoji.
-      const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      if (!reducedMotion) {
+      // Mioyo midogo inayopaa taratibu nyuma ya maudhui.
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         setInterval(() => {
-          const petal = document.createElement("span");
-          petal.className = "petal";
-          petal.textContent = "✧";
-          petal.style.left = Math.random() * 100 + "vw";
-          petal.style.setProperty("--drift", Math.random() * 160 - 80 + "px");
-          petal.style.animationDuration = 9 + Math.random() * 7 + "s";
-          document.body.appendChild(petal);
-          setTimeout(() => petal.remove(), 17000);
-        }, 1100);
+          const heart = document.createElement("span");
+          heart.className = "float-heart";
+          heart.textContent = "♥";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = 12 + Math.random() * 17 + "px";
+          heart.style.animationDuration = 8 + Math.random() * 7 + "s";
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 16000);
+        }, 950);
       }
     </script>
   </body>
