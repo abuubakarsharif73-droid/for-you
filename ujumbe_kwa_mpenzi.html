@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170d24">
+  <title>Ujumbe kwa Mpenzi Wangu</title>
+  <style>
+    :root {
+      --pink: #ff6fae;
+      --rose: #ff9ac5;
+      --cream: #fff4f8;
+      --muted: #d9c6d4;
+      --glass: rgba(255,255,255,.09);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255,111,174,.22), transparent 28rem),
+        radial-gradient(circle at 85% 80%, rgba(153,90,190,.2), transparent 30rem),
+        linear-gradient(135deg, #100a1b, #26112d 55%, #130d22);
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+    }
+    .stars, .hearts { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+    .star {
+      position: absolute; width: 3px; height: 3px; border-radius: 50%;
+      background: #fff; opacity: .65; animation: twinkle 3s infinite ease-in-out;
+    }
+    @keyframes twinkle { 0%,100% {opacity:.18; transform:scale(.7)} 50% {opacity:.9; transform:scale(1.5)} }
+    .page { width: min(720px, 100%); position: relative; z-index: 1; text-align: center; }
+    .eyebrow {
+      color: var(--rose); text-transform: uppercase; letter-spacing: .28em;
+      font: 700 .72rem Arial, sans-serif; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(2.2rem, 8vw, 4.5rem); line-height: 1.04; margin: 0 0 12px; font-weight: 500; }
+    h1 span { color: var(--pink); font-style: italic; }
+    .intro { color: var(--muted); font: 1rem/1.7 Arial, sans-serif; max-width: 520px; margin: 0 auto 28px; }
+    .card {
+      position: relative; padding: clamp(28px, 6vw, 54px) clamp(20px, 6vw, 52px);
+      border: 1px solid rgba(255,255,255,.17); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.045));
+      box-shadow: 0 25px 90px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.12);
+      backdrop-filter: blur(16px); min-height: 300px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+    }
+    .heart-icon { font-size: 2.6rem; color: var(--pink); filter: drop-shadow(0 0 18px rgba(255,111,174,.65)); animation: heartbeat 1.5s infinite; }
+    @keyframes heartbeat { 0%,100%{transform:scale(1)} 12%{transform:scale(1.18)} 24%{transform:scale(1)} 36%{transform:scale(1.12)} }
+    .message { font-size: clamp(1.35rem, 4.5vw, 2rem); line-height: 1.55; margin: 22px 0 12px; min-height: 120px; }
+    .signature { color: var(--rose); font: italic 1.05rem Arial, sans-serif; }
+    .fade-in { animation: appear .65s ease both; }
+    @keyframes appear { from {opacity:0; transform:translateY(16px) scale(.98)} to {opacity:1; transform:translateY(0) scale(1)} }
+    .controls { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin-top:24px; }
+    button {
+      border: 0; cursor: pointer; border-radius: 999px; padding: 14px 23px;
+      font: 700 .92rem Arial, sans-serif; transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    button:hover { transform: translateY(-3px); }
+    button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+    .primary { color:#321326; background: linear-gradient(110deg, #ff9ac5, #ffd0df); box-shadow: 0 10px 28px rgba(255,111,174,.25); }
+    .secondary { color:var(--cream); background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2); }
+    .counter { margin-top:18px; color:#bca9bb; font: .8rem Arial,sans-serif; letter-spacing:.12em; }
+    .footer { margin-top:28px; color:rgba(255,244,248,.55); font: .78rem Arial,sans-serif; }
+    .floating-heart { position:fixed; bottom:-30px; color:#ff80b6; animation:floatUp linear forwards; opacity:.8; text-shadow:0 0 12px #ff6fae; }
+    @keyframes floatUp { to { transform:translateY(-110vh) rotate(35deg); opacity:0; } }
+    .sparkle { position:absolute; color:#ffd2e4; animation:spark .8s ease-out forwards; pointer-events:none; }
+    @keyframes spark { to { transform:translate(var(--x),var(--y)) scale(0); opacity:0; } }
+    @media (max-width:480px) { .card{min-height:330px} .controls button{width:100%} }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important} }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+  <main class="page">
+    <div class="eyebrow">Ujumbe kutoka moyoni</div>
+    <h1>Kwa <span>mpenzi wangu</span></h1>
+    <p class="intro">Kuna maneno ambayo wakati mwingine ni vigumu kuyaeleza, lakini moyo wangu ungependa uyasome.</p>
+
+    <section class="card" aria-live="polite">
+      <div class="heart-icon" aria-hidden="true">♥</div>
+      <p class="message fade-in" id="message">Wewe ni sehemu nzuri ya hadithi yangu, na kila siku ninashukuru kuwa nawe.</p>
+      <div class="signature fade-in" id="signature">Kwa upendo wa dhati ♥</div>
+    </section>
+
+    <div class="controls">
+      <button class="secondary" id="previousBtn" type="button">← Ujumbe uliopita</button>
+      <button class="primary" id="nextBtn" type="button">Nipe ujumbe mwingine ♥</button>
+      <button class="secondary" id="surpriseBtn" type="button">Nishangaze ✨</button>
+    </div>
+    <div class="counter" id="counter">UJUMBE 1 / 12</div>
+    <p class="footer">Imetengenezwa kwa upendo, kwa ajili ya mtu wa pekee.</p>
+  </main>
+
+  <script>
+    const messages = [
+      "Wewe ni sehemu nzuri ya hadithi yangu, na kila siku ninashukuru kuwa nawe.",
+      "Sihitaji siku iwe kamilifu; inatosha tu kujua kwamba upo ndani ya maisha yangu.",
+      "Tabasamu lako lina uwezo wa kuifanya siku yangu iwe nzuri hata bila sababu nyingine.",
+      "Kama ningechagua tena, bado ningechagua kukujua, kukuthamini na kukupenda.",
+      "Uwepo wako unanifundisha kwamba furaha inaweza kupatikana katika vitu vidogo.",
+      "Sikuahidi kuwa mkamilifu, lakini naahidi kujitahidi kukuheshimu, kukusikiliza na kukuthamini.",
+      "Kila ujumbe wako ni kama mwanga mdogo unaoweza kubadilisha siku yangu nzima.",
+      "Ningependa uwe na uhakika wa jambo moja: wewe ni wa thamani, na hustahili kupendwa kwa dhati.",
+      "Hata tunapokuwa mbali, bado kuna nafasi yako maalumu ndani ya moyo wangu.",
+      "Napenda jinsi ulivyo, si kwa sababu huna mapungufu, bali kwa sababu wewe ni wewe.",
+      "Kama upendo ungekuwa safari, ningefurahi kuendelea kujifunza njia zake nikiwa pamoja nawe.",
+      "Usisahau leo kwamba kuna mtu anayekutakia amani, furaha na sababu nyingi za kutabasamu. ♥"
+    ];
+
+    let current = 0;
+    const messageEl = document.getElementById("message");
+    const signatureEl = document.getElementById("signature");
+    const counterEl = document.getElementById("counter");
+
+    function showMessage(index) {
+      current = (index + messages.length) % messages.length;
+      messageEl.classList.remove("fade-in");
+      signatureEl.classList.remove("fade-in");
+      void messageEl.offsetWidth;
+      messageEl.textContent = messages[current];
+      messageEl.classList.add("fade-in");
+      signatureEl.classList.add("fade-in");
+      counterEl.textContent = `UJUMBE ${current + 1} / ${messages.length}`;
+      burstHearts();
+    }
+
+    document.getElementById("nextBtn").addEventListener("click", () => showMessage(current + 1));
+    document.getElementById("previousBtn").addEventListener("click", () => showMessage(current - 1));
+    document.getElementById("surpriseBtn").addEventListener("click", () => {
+      let next;
+      do { next = Math.floor(Math.random() * messages.length); } while (next === current);
+      showMessage(next);
+    });
+
+    // Nyota ndogo zinazong'aa nyuma ya ukurasa.
+    const stars = document.getElementById("stars");
+    for (let i = 0; i < 65; i++) {
+      const star = document.createElement("span");
+      star.className = "star";
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.animationDelay = Math.random() * 3 + "s";
+      stars.appendChild(star);
+    }
+
+    // Mioyo inayopaa taratibu kwenye ukurasa.
+    function floatingHeart() {
+      const heart = document.createElement("span");
+      heart.className = "floating-heart";
+      heart.textContent = Math.random() > .5 ? "♥" : "♡";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (12 + Math.random() * 22) + "px";
+      heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+      document.getElementById("hearts").appendChild(heart);
+      setTimeout(() => heart.remove(), 12500);
+    }
+    setInterval(floatingHeart, 850);
+
+    function burstHearts() {
+      const card = document.querySelector(".card");
+      const rect = card.getBoundingClientRect();
+      for (let i = 0; i < 12; i++) {
+        const spark = document.createElement("span");
+        spark.className = "sparkle";
+        spark.textContent = "♥";
+        spark.style.left = (rect.width / 2) + "px";
+        spark.style.top = (rect.height / 2) + "px";
+        spark.style.setProperty("--x", (Math.random() * 220 - 110) + "px");
+        spark.style.setProperty("--y", (Math.random() * 180 - 90) + "px");
+        card.appendChild(spark);
+        setTimeout(() => spark.remove(), 850);
+      }
+    }
+  </script>
+</body>
+</html>

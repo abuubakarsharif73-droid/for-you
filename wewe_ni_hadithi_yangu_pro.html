@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="sw">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#180d16" />
+    <title>Wewe ni Hadithi Yangu</title>
+    <style>
+      :root {
+        --night: #180d16;
+        --wine: #351625;
+        --wine2: #512238;
+        --rose: #d9a0ad;
+        --pink: #f0cbd1;
+        --ivory: #fff8f1;
+        --gold: #c9a875;
+        --muted: #cdbbc1;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: var(--night);
+        color: var(--ivory);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+      button {
+        font: inherit;
+      }
+      .hero {
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        padding: 90px 22px 70px;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background:
+          linear-gradient(180deg, rgba(17, 8, 14, 0.45), rgba(20, 8, 15, 0.83)),
+          url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=2000&q=90")
+            center/cover;
+      }
+      .hero:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: radial-gradient(
+          ellipse at center,
+          transparent 5%,
+          rgba(12, 5, 10, 0.42) 100%
+        );
+      }
+      .nav {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 27px clamp(20px, 6vw, 80px);
+        font:
+          10px Arial,
+          sans-serif;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #f4dfe3;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand-mark {
+        width: 27px;
+        height: 27px;
+        border: 1px solid var(--gold);
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: var(--pink);
+        font: 16px Georgia;
+      }
+      .nav-note {
+        color: #d8c1c8;
+      }
+      .hero-inner {
+        max-width: 850px;
+      }
+      .kicker {
+        font:
+          10px Arial,
+          sans-serif;
+        letter-spacing: 0.42em;
+        text-transform: uppercase;
+        color: var(--pink);
+        margin-bottom: 24px;
+      }
+      h1 {
+        font-size: clamp(3.3rem, 10vw, 7.8rem);
+        font-weight: 400;
+        line-height: 0.93;
+        letter-spacing: -0.055em;
+        margin: 0;
+        text-shadow: 0 8px 45px #0008;
+      }
+      h1 em {
+        display: block;
+        color: #efc7d0;
+        font-weight: 400;
+      }
+      .hero-copy {
+        max-width: 570px;
+        margin: 28px auto 0;
+        color: #f2e5e8;
+        font:
+          14px/2 Arial,
+          sans-serif;
+      }
+      .hero-actions {
+        margin-top: 42px;
+      }
+      .btn {
+        position: relative;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        gap: 13px;
+        min-height: 52px;
+        padding: 0 25px;
+        border-radius: 4px;
+        border: 1px solid transparent;
+        text-decoration: none;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font:
+          10px Arial,
+          sans-serif;
+        cursor: pointer;
+        transition:
+          transform 0.25s ease,
+          background 0.25s ease,
+          border-color 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--ivory);
+        outline-offset: 4px;
+      }
+      .btn-primary {
+        color: #2a1420;
+        background: linear-gradient(120deg, #f3d7da, #dca9b7);
+        box-shadow: 0 12px 35px #17081166;
+      }
+      .btn-primary:hover {
+        background: #ffe8e9;
+        box-shadow: 0 16px 38px #17081188;
+      }
+      .btn-outline {
+        color: var(--ivory);
+        background: rgba(255, 255, 255, 0.045);
+        border-color: #f3d7da66;
+      }
+      .btn-outline:hover {
+        background: #ffffff15;
+        border-color: #f3d7da;
+      }
+      .btn .arrow {
+        font-size: 16px;
+        line-height: 0;
+        transition: transform 0.25s;
+      }
+      .btn:hover .arrow {
+        transform: translateX(4px);
+      }
+      .scroll {
+        position: absolute;
+        bottom: 27px;
+        left: 50%;
+        transform: translateX(-50%);
+        font:
+          9px Arial,
+          sans-serif;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #e8d3d9;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .scroll:before,
+      .scroll:after {
+        content: "";
+        width: 30px;
+        height: 1px;
+        background: var(--gold);
+      }
+      .section {
+        padding: 105px 20px 115px;
+        background:
+          radial-gradient(ellipse at 50% 0, #5a2b4038, transparent 55%),
+          linear-gradient(#1d1019, #2b1421 60%, #170c14);
+      }
+      .heading {
+        text-align: center;
+        margin: 0 auto 43px;
+      }
+      .heading small {
+        font:
+          10px Arial,
+          sans-serif;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .heading h2 {
+        font-size: clamp(2.4rem, 6vw, 4.5rem);
+        font-weight: 400;
+        margin: 15px 0 0;
+      }
+      .heading p {
+        font:
+          13px/1.8 Arial,
+          sans-serif;
+        color: var(--muted);
+        max-width: 500px;
+        margin: 15px auto 0;
+      }
+      .letter-shell {
+        width: min(780px, 100%);
+        margin: auto;
+      }
+      .letter {
+        position: relative;
+        min-height: 390px;
+        padding: clamp(28px, 6vw, 65px);
+        background: linear-gradient(135deg, #fffaf4, #f2e1dc);
+        color: #321b27;
+        box-shadow: 0 35px 90px #08040866;
+        border: 1px solid #fff9;
+      }
+      .letter:before,
+      .letter:after {
+        content: "";
+        position: absolute;
+        width: 38px;
+        height: 38px;
+        border-color: #b78a8d66;
+        border-style: solid;
+      }
+      .letter:before {
+        top: 15px;
+        left: 15px;
+        border-width: 1px 0 0 1px;
+      }
+      .letter:after {
+        right: 15px;
+        bottom: 15px;
+        border-width: 0 1px 1px 0;
+      }
+      .letter-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #946878;
+        font:
+          9px Arial,
+          sans-serif;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+      .seal {
+        width: 36px;
+        height: 36px;
+        border: 1px solid #b98996;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font: 18px Georgia;
+        color: #a7657a;
+      }
+      .letter-body {
+        min-height: 245px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+      .count {
+        font:
+          9px Arial,
+          sans-serif;
+        letter-spacing: 0.25em;
+        color: #a17a83;
+      }
+      .message {
+        font-size: clamp(1.4rem, 3.5vw, 2.1rem);
+        line-height: 1.65;
+        max-width: 620px;
+        margin: 23px auto;
+        color: #3a202c;
+      }
+      .message.in {
+        animation: reveal 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      }
+      @keyframes reveal {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+          filter: blur(4px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+          filter: blur(0);
+        }
+      }
+      .signature {
+        font-style: italic;
+        color: #9b6378;
+        font-size: 1.02rem;
+      }
+      .letter-controls {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 25px;
+      }
+      .letter-controls .btn {
+        min-width: 170px;
+      }
+      .progress {
+        height: 2px;
+        background: #ffffff22;
+        width: min(260px, 80%);
+        margin: 27px auto 0;
+        overflow: hidden;
+      }
+      .progress span {
+        display: block;
+        height: 100%;
+        background: var(--rose);
+        width: 8.33%;
+        transition: width 0.45s;
+      }
+      .photo-band {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        background: #120a10;
+      }
+      .photo {
+        min-height: 510px;
+        background:
+          linear-gradient(#1a0b1040, #1a0b1040),
+          url("https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=85")
+            center/cover;
+      }
+      .photo-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(35px, 7vw, 95px);
+      }
+      .photo-text small {
+        font:
+          10px Arial,
+          sans-serif;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--gold);
+      }
+      .photo-text h2 {
+        font-size: clamp(2.2rem, 4.6vw, 4.2rem);
+        font-weight: 400;
+        line-height: 1.12;
+        margin: 18px 0;
+      }
+      .photo-text p {
+        font:
+          13px/2 Arial,
+          sans-serif;
+        color: #d4c0c8;
+        max-width: 440px;
+      }
+      .closing {
+        text-align: center;
+        padding: 105px 20px 110px;
+        background: linear-gradient(180deg, #1a0d16, #0d070c);
+      }
+      .closing .line {
+        width: 65px;
+        height: 1px;
+        background: var(--gold);
+        margin: 0 auto 27px;
+      }
+      .closing h2 {
+        font-size: clamp(2.5rem, 6.5vw, 5rem);
+        font-weight: 400;
+        max-width: 850px;
+        margin: 0 auto;
+        line-height: 1.08;
+      }
+      .closing p {
+        font:
+          13px/2 Arial,
+          sans-serif;
+        color: var(--muted);
+        max-width: 530px;
+        margin: 22px auto 30px;
+      }
+      footer {
+        text-align: center;
+        padding: 22px;
+        background: #0b060a;
+        color: #826d78;
+        font:
+          9px Arial,
+          sans-serif;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+      }
+      .petal {
+        position: fixed;
+        top: -25px;
+        z-index: 10;
+        pointer-events: none;
+        color: #d99bad;
+        opacity: 0.65;
+        animation: drift linear forwards;
+      }
+      @keyframes drift {
+        to {
+          transform: translate(var(--x), 110vh) rotate(420deg);
+          opacity: 0;
+        }
+      }
+      @media (max-width: 700px) {
+        .nav {
+          padding: 20px;
+        }
+        .nav-note {
+          display: none;
+        }
+        .hero {
+          min-height: 94svh;
+          background-position: 57% center;
+        }
+        .section {
+          padding: 78px 15px 85px;
+        }
+        .letter {
+          min-height: 440px;
+          padding: 30px 22px;
+        }
+        .letter-controls {
+          display: grid;
+          grid-template-columns: 1fr;
+        }
+        .letter-controls .btn {
+          width: 100%;
+        }
+        .photo-band {
+          grid-template-columns: 1fr;
+        }
+        .photo {
+          min-height: 350px;
+          order: 2;
+        }
+        .photo-text {
+          padding: 65px 28px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav">
+        <div class="brand">
+          <span class="brand-mark">♡</span><span>Barua ya moyo</span>
+        </div>
+        <span class="nav-note">Imeandikwa kwa ajili yako</span>
+      </nav>
+      <div class="hero-inner">
+        <div class="kicker">Kwa mtu mwenye nafasi ya pekee moyoni mwangu</div>
+        <h1>Wewe ni <em>hadithi yangu nzuri.</em></h1>
+        <p class="hero-copy">
+          Kuna hisia ambazo hazitoshi kusemwa kwa sauti. Nimezihifadhi ndani ya
+          maneno haya, ili kila unapoyasoma ujue kuwa kuna moyo unaokuthamini
+          kwa dhati.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#barua"
+            >Fungua ujumbe wangu <span class="arrow">→</span></a
+          >
+        </div>
+      </div>
+      <div class="scroll">Endelea kusoma</div>
+    </header>
+
+    <main>
+      <section class="section" id="barua">
+        <div class="heading">
+          <small>Maneno ambayo moyo wangu umeyachagua</small>
+          <h2>Barua kwa ajili yako</h2>
+          <p>
+            Chagua kitufe, geuza ukurasa, na uruhusu kila ujumbe ukufikie
+            taratibu.
+          </p>
+        </div>
+        <div class="letter-shell">
+          <article class="letter">
+            <div class="letter-head">
+              <span>Kwa upendo usio na kelele</span><span class="seal">♡</span>
+            </div>
+            <div class="letter-body">
+              <div class="count" id="count">UJUMBE 01 / 14</div>
+              <p class="message in" id="message" aria-live="polite">
+                Kama moyo wangu ungeweza kuandika barua bila kutumia kalamu,
+                ungeandika jina lako kila ukurasa. Maana tangu nikujue, kuna
+                sehemu ya maisha yangu imepata maana mpya.
+              </p>
+              <div class="signature">Wako kwa upendo na heshima</div>
+            </div>
+          </article>
+          <div class="letter-controls">
+            <button class="btn btn-outline" id="previous" type="button">
+              ← Ujumbe uliopita
+            </button>
+            <button class="btn btn-primary" id="next" type="button">
+              Ujumbe unaofuata <span class="arrow">→</span>
+            </button>
+            <button class="btn btn-outline" id="surprise" type="button">
+              Nishangaze
+            </button>
+          </div>
+          <div class="progress" aria-hidden="true">
+            <span id="progress"></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="photo-band">
+        <div
+          class="photo"
+          role="img"
+          aria-label="Wapenzi wakishikana mikono wakati wa machweo"
+        ></div>
+        <div class="photo-text">
+          <small>Zaidi ya maneno</small>
+          <h2>Nataka upendo wangu uwe sehemu ya amani yako.</h2>
+          <p>
+            Sitaki uwe na sababu ya kujifanya mtu mwingine. Natamani uwe huru
+            kuwa wewe, ukisikilizwa, ukiheshimiwa na kuthaminiwa. Upendo wa
+            kweli hauondoi utu wako; unakupa nafasi ya kung'aa zaidi.
+          </p>
+        </div>
+      </section>
+
+      <section class="closing">
+        <div class="line"></div>
+        <h2>
+          Katika dunia yenye watu wengi, moyo wangu umefurahia kukutana na wewe.
+        </h2>
+        <p>
+          Asante kwa uwepo wako, kwa tabasamu lako na kwa nafasi uliyo nayo
+          katika maisha yangu. Nakutakia upendo unaokupa furaha, utulivu na
+          uhakika wa thamani yako.
+        </p>
+        <a class="btn btn-primary" href="#barua"
+          >Soma tena barua <span class="arrow">↑</span></a
+        >
+      </section>
+    </main>
+    <footer>Kwa upendo, kutoka ndani ya moyo</footer>
+
+    <script>
+      const messages = [
+        "Kama moyo wangu ungeweza kuandika barua bila kutumia kalamu, ungeandika jina lako kila ukurasa. Maana tangu nikujue, kuna sehemu ya maisha yangu imepata maana mpya.",
+        "Unapokuwa karibu nami, hata ukimya huwa na lugha yake. Si lazima kila wakati tuzungumze; wakati mwingine uwepo wako pekee unatosha kuufanya moyo wangu utulie.",
+        "Ningependa nikupende kwa namna inayokupa uhuru wa kuwa wewe mwenyewe. Nikusikilize bila kukuhukumu, nikuheshimu bila masharti na nikuthamini hata katika siku ambazo hujioni wa thamani.",
+        "Kama ningekupa zawadi moja ambayo haiwezi kufungwa kwenye boksi, ningekupa uwezo wa kujiona kwa macho yangu. Ungeelewa kwa nini uwepo wako una nafasi ya pekee moyoni mwangu.",
+        "Sihitaji maisha yasiyo na changamoto ili niwe na furaha. Natamani tuwe na ujasiri wa kuzungumza, subira ya kuelewana na moyo wa kuchagua wema hata pale mambo yanapokuwa magumu.",
+        "Tabasamu lako limekuwa mojawapo ya kumbukumbu ninazozipenda. Kuna namna linavyoweza kuangaza siku yangu bila kujua hata limefanya nini.",
+        "Siwezi kukuahidi kuwa nitakuwa mkamilifu kila siku. Ninachoweza kukuahidi ni kujifunza, kukubali ninapokosea na kutokuchukulia moyo wako kama kitu cha kawaida.",
+        "Kila ninapokufikiria, nakumbuka kuwa mapenzi si maneno matamu pekee. Ni heshima, uaminifu, kujali na vitendo vidogo vinavyosema: bado nakuchagua.",
+        "Ukiwa na siku ngumu, natamani nikukumbushe kuwa si lazima uwe na nguvu kila wakati. Unaweza kupumzika, unaweza kueleza unavyojisikia, na bado utakuwa mtu wa thamani.",
+        "Umbali unaweza kuzuia mikono yetu kushikana, lakini hauwezi kufuta furaha ya kukujua. Kuna watu ambao hata wakiwa mbali, bado huleta ukaribu ndani ya moyo.",
+        "Ningependa tuwe na kumbukumbu za kawaida zitakazokuja kuwa za thamani: mazungumzo ya ghafla, vicheko visivyopangwa na siku tulizosaidiana bila kutarajia malipo.",
+        "Nakupenda si kwa sababu kila kitu kwako ni rahisi, bali kwa sababu ninathamini mtu uliye. Nataka tuendelee kujuana kwa ukweli, bila kujificha nyuma ya sura za ukamilifu.",
+        "Kama kesho itatuletea mambo tusiyoyatarajia, natumaini tutakumbuka kuzungumza kwa upole na kusikilizana kwa moyo. Upendo unaokua unahitaji utunzaji, si maneno pekee.",
+        "Na mwisho, usisahau hili: wewe ni wa thamani. Unastahili kuheshimiwa, kusikilizwa na kupendwa kwa dhati. Nashukuru kwamba njia zetu zilikutana.",
+      ];
+      let current = 0;
+      const message = document.getElementById("message");
+      const count = document.getElementById("count");
+      const progress = document.getElementById("progress");
+      function show(index) {
+        current = (index + messages.length) % messages.length;
+        message.classList.remove("in");
+        void message.offsetWidth;
+        message.textContent = messages[current];
+        message.classList.add("in");
+        count.textContent = `UJUMBE ${String(current + 1).padStart(2, "0")} / ${messages.length}`;
+        progress.style.width = ((current + 1) / messages.length) * 100 + "%";
+      }
+      document
+        .getElementById("next")
+        .addEventListener("click", () => show(current + 1));
+      document
+        .getElementById("previous")
+        .addEventListener("click", () => show(current - 1));
+      document.getElementById("surprise").addEventListener("click", () => {
+        let chosen;
+        do {
+          chosen = Math.floor(Math.random() * messages.length);
+        } while (chosen === current);
+        show(chosen);
+      });
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setInterval(() => {
+          const p = document.createElement("span");
+          p.className = "petal";
+          p.textContent = "✧";
+          p.style.left = Math.random() * 100 + "vw";
+          p.style.setProperty("--x", Math.random() * 140 - 70 + "px");
+          p.style.animationDuration = 10 + Math.random() * 8 + "s";
+          p.style.fontSize = 10 + Math.random() * 12 + "px";
+          document.body.appendChild(p);
+          setTimeout(() => p.remove(), 19000);
+        }, 1300);
+      }
+    </script>
+  </body>
+</html>
