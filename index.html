@@ -1,279 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="sw">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#170b16">
-  <title>Barua kutoka moyoni</title>
-  <style>
-    :root {
-      --wine: #3b1027;
-      --rose: #d98aa5;
-      --blush: #f4c8d5;
-      --ivory: #fff6ef;
-      --gold: #d7b77b;
-      --ink: #29151e;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--ivory);
-      background: #160b13;
-      font-family: Georgia, "Times New Roman", serif;
-      overflow-x: hidden;
-    }
-    button { font: inherit; }
-    .hero {
-      min-height: 100svh;
-      position: relative;
-      display: grid;
-      place-items: center;
-      padding: 44px 18px 60px;
-      isolation: isolate;
-      background:
-        linear-gradient(115deg, rgba(22,8,17,.88), rgba(43,13,31,.48) 52%, rgba(17,8,15,.78)),
-        url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=2000&q=85") center 42% / cover;
-    }
-    .hero::before {
-      content: "";
-      position: absolute; inset: 0; z-index: -1;
-      background: radial-gradient(ellipse at 50% 45%, transparent 0, rgba(15,5,12,.28) 65%, rgba(10,4,9,.8) 100%);
-    }
-    .grain {
-      position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: .11;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-    }
-    .topline {
-      position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
-      width: min(900px, calc(100% - 40px)); display: flex; justify-content: space-between;
-      align-items: center; color: rgba(255,246,239,.78);
-      font: 10px/1.4 Arial, sans-serif; letter-spacing: .24em; text-transform: uppercase;
-    }
-    .topline .rule { width: 54px; height: 1px; background: var(--gold); opacity: .8; }
-    .hero-content { width: min(820px, 100%); text-align: center; position: relative; }
-    .overline {
-      color: var(--blush); font: 11px Arial, sans-serif; letter-spacing: .42em;
-      text-transform: uppercase; margin-bottom: 22px;
-    }
-    h1 {
-      margin: 0; font-size: clamp(3rem, 9vw, 7rem); line-height: .98;
-      font-weight: 400; letter-spacing: -.045em; text-shadow: 0 8px 40px rgba(0,0,0,.32);
-    }
-    h1 em { display: block; color: var(--blush); font-weight: 400; }
-    .hero-sub {
-      max-width: 560px; margin: 25px auto 0; color: rgba(255,246,239,.84);
-      font: 15px/1.9 Arial, sans-serif; letter-spacing: .025em;
-    }
-    .scroll-cue {
-      margin-top: 48px; display: inline-flex; align-items: center; gap: 13px;
-      color: var(--ivory); text-decoration: none; font: 10px Arial, sans-serif;
-      letter-spacing: .24em; text-transform: uppercase;
-    }
-    .scroll-cue span { width: 34px; height: 1px; background: var(--gold); }
-    .letter-section {
-      position: relative; padding: 105px 18px 115px;
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(157,73,104,.22), transparent 50%),
-        linear-gradient(180deg, #1b0d17, #2b1021 55%, #170b15);
-    }
-    .section-heading { text-align: center; margin: 0 auto 42px; }
-    .section-heading small {
-      color: var(--gold); font: 10px Arial,sans-serif; letter-spacing: .34em; text-transform: uppercase;
-    }
-    .section-heading h2 { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 400; margin: 13px 0 0; }
-    .letter-wrap { width: min(760px, 100%); margin: auto; perspective: 1400px; }
-    .letter {
-      position: relative; min-height: 390px; padding: clamp(30px, 7vw, 70px);
-      color: var(--ink); background:
-        radial-gradient(circle at 0 0, rgba(215,183,123,.18), transparent 34%),
-        linear-gradient(135deg, #fff8f0, #f4dfd9);
-      box-shadow: 0 30px 90px rgba(0,0,0,.35);
-      border: 1px solid rgba(255,255,255,.65);
-      transform-style: preserve-3d;
-    }
-    .letter::before, .letter::after {
-      content: ""; position: absolute; width: 34px; height: 34px;
-      border-color: rgba(130,75,81,.34); border-style: solid;
-    }
-    .letter::before { top: 15px; left: 15px; border-width: 1px 0 0 1px; }
-    .letter::after { bottom: 15px; right: 15px; border-width: 0 1px 1px 0; }
-    .letter-top {
-      display: flex; justify-content: space-between; gap: 15px; align-items: center;
-      color: #98677a; font: 10px Arial,sans-serif; letter-spacing: .2em; text-transform: uppercase;
-    }
-    .letter-mark { width: 35px; height: 35px; border: 1px solid #b77e8e; border-radius: 50%; display:grid; place-items:center; }
-    .letter-mark svg { width: 17px; height: 17px; fill: #a45c75; }
-    .message-area { display: grid; place-items: center; min-height: 235px; text-align: center; }
-    .message {
-      max-width: 590px; font-size: clamp(1.35rem, 3.5vw, 2.05rem);
-      line-height: 1.65; font-weight: 400; margin: 24px 0 20px;
-    }
-    .message.animate { animation: letterIn .85s cubic-bezier(.2,.75,.25,1) both; }
-    @keyframes letterIn {
-      0% { opacity:0; transform:translateY(24px) rotateX(-8deg); filter:blur(5px); }
-      100% { opacity:1; transform:translateY(0) rotateX(0); filter:blur(0); }
-    }
-    .message-number { color: #a47783; font: 10px Arial,sans-serif; letter-spacing: .24em; }
-    .signoff { color: #985d72; font-size: 1.05rem; font-style: italic; }
-    .controls { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top: 27px; }
-    .btn {
-      border: 1px solid rgba(244,200,213,.45); padding: 14px 21px; border-radius: 2px;
-      color: var(--ivory); background: rgba(255,255,255,.055); cursor:pointer;
-      font: 10px Arial,sans-serif; letter-spacing: .16em; text-transform: uppercase;
-      transition: .25s ease;
-    }
-    .btn:hover { background: rgba(244,200,213,.16); border-color: var(--blush); transform: translateY(-2px); }
-    .btn.main { color:#2c1020; background:var(--blush); border-color:var(--blush); }
-    .btn.main:hover { background:#ffe1e9; }
-    .photo-section {
-      display:grid; grid-template-columns: 1fr 1fr; min-height: 480px;
-      background:#110911;
-    }
-    .photo {
-      min-height: 480px; background:
-        linear-gradient(0deg, rgba(20,8,16,.2), transparent 55%),
-        url("https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=85") center / cover;
-    }
-    .photo-copy { display:flex; flex-direction:column; justify-content:center; padding: clamp(35px, 7vw, 90px); }
-    .photo-copy small { color:var(--gold); font:10px Arial,sans-serif; letter-spacing:.3em; text-transform:uppercase; }
-    .photo-copy h2 { font-size:clamp(2rem,4.5vw,4rem); font-weight:400; line-height:1.13; margin:18px 0; }
-    .photo-copy p { color:#d7c3cc; font:14px/2 Arial,sans-serif; max-width:430px; margin:0; }
-    .closing { text-align:center; padding:95px 20px 100px; background:linear-gradient(180deg,#170b15,#0d070d); }
-    .closing .ornament { color:var(--gold); font-size:25px; margin-bottom:20px; }
-    .closing h2 { font-size:clamp(2.2rem,6vw,4.6rem); font-weight:400; margin:0 auto 18px; max-width:800px; }
-    .closing p { color:#cdb9c4; font:13px/1.9 Arial,sans-serif; max-width:530px; margin:auto; }
-    footer { color:#806b78; text-align:center; padding:20px; background:#0d070d; font:9px Arial,sans-serif; letter-spacing:.22em; text-transform:uppercase; }
-    .petal {
-      position:fixed; top:-30px; z-index:4; pointer-events:none; color:#e9a6ba;
-      opacity:.65; animation:fall linear forwards; font-size:17px;
-    }
-    @keyframes fall { to { transform:translate3d(var(--drift),110vh,0) rotate(480deg); opacity:0; } }
-    @media (max-width:700px) {
-      .topline { top:18px; font-size:8px; letter-spacing:.15em; }
-      .hero { min-height:92svh; background-position:55% center; }
-      .photo-section { grid-template-columns:1fr; }
-      .photo { min-height:340px; order:2; }
-      .photo-copy { padding:60px 28px; }
-      .letter { min-height:420px; }
-      .controls .btn { flex:1 1 100%; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; }
-    }
-  </style>
-</head>
-<body>
-  <div class="grain" aria-hidden="true"></div>
-  <header class="hero">
-    <div class="topline"><span>Maneno ya moyoni</span><span class="rule"></span><span>Barua ya upendo</span></div>
-    <div class="hero-content">
-      <div class="overline">Kwa mtu aliyeifanya dunia yangu iwe na maana</div>
-      <h1>Kuna uzuri <em>katika kuwa nawe.</em></h1>
-      <p class="hero-sub">Si kila hisia inaweza kuelezwa kwa maneno, lakini leo nimejaribu kuziweka baadhi yake hapa, ili moyo wako usome kile ambacho wangu umekuwa ukisema kimyakimya.</p>
-      <a class="scroll-cue" href="#barua"><span></span> Fungua barua yangu <span></span></a>
-    </div>
-  </header>
-
-  <main>
-    <section class="letter-section" id="barua">
-      <div class="section-heading">
-        <small>Maneno niliyoyatunza kwa ajili yako</small>
-        <h2>Barua kutoka moyoni</h2>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#170b16" />
+    <title>Barua kutoka moyoni</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="hero">
+      <div class="topline">
+        <span>Maneno ya moyoni</span><span class="rule"></span
+        ><span>Barua ya upendo</span>
       </div>
-      <div class="letter-wrap">
-        <article class="letter">
-          <div class="letter-top">
-            <span>Kwa moyo wangu wa dhati</span>
-            <span class="letter-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 21s-8.5-5.1-8.5-11.2A4.8 4.8 0 0 1 12 7.1a4.8 4.8 0 0 1 8.5 2.7C20.5 15.9 12 21 12 21z"/></svg>
-            </span>
-          </div>
-          <div class="message-area">
-            <div>
-              <div class="message-number" id="messageNumber">BARUA 01 — 12</div>
-              <p class="message animate" id="message" aria-live="polite">Kama ningekuwa na nafasi ya kuchagua sehemu moja ya kupumzika kila ninapochoka na dunia, ningechagua kuwa karibu nawe. Maana kwangu, wewe si mtu tu ninayempenda; wewe ni utulivu ambao moyo wangu huutafuta.</p>
-              <div class="signoff">Wako, kwa upendo wa kweli</div>
-            </div>
-          </div>
-        </article>
-        <div class="controls">
-          <button class="btn" id="prev" type="button">Barua iliyopita</button>
-          <button class="btn main" id="next" type="button">Soma ujumbe mwingine</button>
-          <button class="btn" id="random" type="button">Nipe wa kushtukiza</button>
+      <div class="hero-content">
+        <div class="overline">Kwa mtu aliyeifanya dunia yangu iwe na maana</div>
+        <h1>Kuna uzuri <em>katika kuwa nawe.</em></h1>
+        <p class="hero-sub">
+          Si kila hisia inaweza kuelezwa kwa maneno, lakini leo nimejaribu
+          kuziweka baadhi yake hapa, ili moyo wako usome kile ambacho wangu
+          umekuwa ukisema kimyakimya.
+        </p>
+        <a class="scroll-cue" href="#barua"
+          ><span></span> Fungua barua yangu <span></span
+        ></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="letter-section" id="barua">
+        <div class="section-heading">
+          <small>Maneno niliyoyatunza kwa ajili yako</small>
+          <h2>Barua kutoka moyoni</h2>
         </div>
-      </div>
-    </section>
+        <div class="letter-wrap">
+          <article class="letter">
+            <div class="letter-top">
+              <span>Kwa moyo wangu wa dhati</span>
+              <span class="letter-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 21s-8.5-5.1-8.5-11.2A4.8 4.8 0 0 1 12 7.1a4.8 4.8 0 0 1 8.5 2.7C20.5 15.9 12 21 12 21z"
+                  />
+                </svg>
+              </span>
+            </div>
+            <div class="message-area">
+              <div>
+                <div class="message-number" id="messageNumber">
+                  BARUA 01 — 12
+                </div>
+                <p class="message animate" id="message" aria-live="polite">
+                  Kama ningekuwa na nafasi ya kuchagua sehemu moja ya kupumzika
+                  kila ninapochoka na dunia, ningechagua kuwa karibu nawe. Maana
+                  kwangu, wewe si mtu tu ninayempenda; wewe ni utulivu ambao
+                  moyo wangu huutafuta.
+                </p>
+                <div class="signoff">Wako, kwa upendo wa kweli</div>
+              </div>
+            </div>
+          </article>
+          <div class="controls">
+            <button class="btn" id="prev" type="button">Barua iliyopita</button>
+            <button class="btn main" id="next" type="button">
+              Soma ujumbe mwingine
+            </button>
+            <button class="btn" id="random" type="button">
+              Nipe wa kushtukiza
+            </button>
+          </div>
+        </div>
+      </section>
 
-    <section class="photo-section">
-      <div class="photo" role="img" aria-label="Picha ya familia yenye upendo na ukaribu"></div>
-      <div class="photo-copy">
-        <small>Kitu ninachotamani ujue</small>
-        <h2>Upendo si maneno pekee. Ni namna ya kukuthamini kila siku.</h2>
-        <p>Nataka uwe huru kuwa wewe mwenyewe unapokuwa nami. Nataka tusikilize, tujifunze, tusamehe na tuendelee kujenga kitu kizuri kwa subira na heshima.</p>
-      </div>
-    </section>
+      <section class="photo-section">
+        <div
+          class="photo"
+          role="img"
+          aria-label="Picha ya familia yenye upendo na ukaribu"
+        ></div>
+        <div class="photo-copy">
+          <small>Kitu ninachotamani ujue</small>
+          <h2>Upendo si maneno pekee. Ni namna ya kukuthamini kila siku.</h2>
+          <p>
+            Nataka uwe huru kuwa wewe mwenyewe unapokuwa nami. Nataka
+            tusikilize, tujifunze, tusamehe na tuendelee kujenga kitu kizuri kwa
+            subira na heshima.
+          </p>
+        </div>
+      </section>
 
-    <section class="closing">
-      <div class="ornament">— ♥ —</div>
-      <h2>Asante kwa kuwa sehemu ya maisha yangu.</h2>
-      <p>Ikiwa kuna jambo moja ningependa ulitunze moyoni, ni hili: uwepo wako una thamani kubwa kuliko unavyoweza kufikiria.</p>
-    </section>
-  </main>
-  <footer>Imeandikwa kwa upendo, kutoka moyoni</footer>
+      <section class="closing">
+        <div class="ornament">— ♥ —</div>
+        <h2>Asante kwa kuwa sehemu ya maisha yangu.</h2>
+        <p>
+          Ikiwa kuna jambo moja ningependa ulitunze moyoni, ni hili: uwepo wako
+          una thamani kubwa kuliko unavyoweza kufikiria.
+        </p>
+      </section>
+    </main>
+    <footer>Imeandikwa kwa upendo, kutoka moyoni</footer>
 
-  <script>
-    const messages = [
-      "Kama ningekuwa na nafasi ya kuchagua sehemu moja ya kupumzika kila ninapochoka na dunia, ningechagua kuwa karibu nawe. Maana kwangu, wewe si mtu tu ninayempenda; wewe ni utulivu ambao moyo wangu huutafuta.",
-      "Kuna watu wanaopita kwenye maisha yetu na kuacha kumbukumbu. Lakini wewe umefanya zaidi ya hapo: umeifanya mioyo yangu iwe na sababu mpya ya kutabasamu kila ninapokukumbuka.",
-      "Ningependa nikupende kwa namna ambayo hata siku ambazo hujisikii vizuri, bado utakumbuka kuwa unathaminiwa. Si kwa uzuri wa siku zako pekee, bali kwa kila hali yako.",
-      "Sihitaji dunia nzima ijue ninavyokupenda. Inanitosha wewe kujua kwamba ndani ya moyo wangu una nafasi ambayo haiwezi kuchukuliwa na mtu mwingine.",
-      "Kama ningekuwa na uwezo wa kukupa zawadi moja isiyoisha, ningekupa nafasi ya kujiona kwa macho yangu. Labda hapo ungeelewa kwa nini uwepo wako ni wa thamani kiasi hiki kwangu.",
-      "Ninapofikiria kesho, sitafuti maisha yasiyo na changamoto. Natamani tu tuwe na moyo wa kushikana mikono, kuzungumza kwa ukweli na kuchagua kuelewana hata mambo yanapokuwa magumu.",
-      "Tabasamu lako ni jambo dogo machoni pa dunia, lakini kwangu linaweza kuwa sababu kubwa ya siku kuwa nzuri. Kuna uzuri wa kipekee ndani yako ambao maneno yangu hayawezi kuumaliza.",
-      "Nataka uwe na uhakika kwamba sitaki kuwa mtu wa kukupa ahadi nzuri tu. Nataka matendo yangu yawe ushahidi wa heshima, uaminifu na upendo ninaokuhifadhia.",
-      "Umbali unaweza kututenganisha kwa muda, majukumu yanaweza kutufanya tuwe na shughuli nyingi, lakini mawazo yangu mazuri kuhusu wewe hayapotei kwa sababu ya siku yenye pilikapilika.",
-      "Kila ninapokujua zaidi, najifunza kuwa upendo si kutafuta mtu mkamilifu. Ni kujifunza kumwelewa mtu, kumheshimu na kuendelea kumchagua kwa moyo wa dhati.",
-      "Ningependa tuwe na kumbukumbu nyingi za kucheka, mazungumzo marefu, ndoto tunazojenga pamoja na nyakati ambazo tutatazamana na kujua kuwa tulifanya vizuri kutokukata tamaa.",
-      "Na kama leo hujaambiwa, basi niseme mimi: wewe ni wa thamani, unastahili furaha, unastahili heshima, na unatakiwa kupendwa bila kupoteza utu wako."
-    ];
+    <script>
+      const messages = [
+        "Kama ningekuwa na nafasi ya kuchagua sehemu moja ya kupumzika kila ninapochoka na dunia, ningechagua kuwa karibu nawe. Maana kwangu, wewe si mtu tu ninayempenda; wewe ni utulivu ambao moyo wangu huutafuta.",
+        "Kuna watu wanaopita kwenye maisha yetu na kuacha kumbukumbu. Lakini wewe umefanya zaidi ya hapo: umeifanya mioyo yangu iwe na sababu mpya ya kutabasamu kila ninapokukumbuka.",
+        "Ningependa nikupende kwa namna ambayo hata siku ambazo hujisikii vizuri, bado utakumbuka kuwa unathaminiwa. Si kwa uzuri wa siku zako pekee, bali kwa kila hali yako.",
+        "Sihitaji dunia nzima ijue ninavyokupenda. Inanitosha wewe kujua kwamba ndani ya moyo wangu una nafasi ambayo haiwezi kuchukuliwa na mtu mwingine.",
+        "Kama ningekuwa na uwezo wa kukupa zawadi moja isiyoisha, ningekupa nafasi ya kujiona kwa macho yangu. Labda hapo ungeelewa kwa nini uwepo wako ni wa thamani kiasi hiki kwangu.",
+        "Ninapofikiria kesho, sitafuti maisha yasiyo na changamoto. Natamani tu tuwe na moyo wa kushikana mikono, kuzungumza kwa ukweli na kuchagua kuelewana hata mambo yanapokuwa magumu.",
+        "Tabasamu lako ni jambo dogo machoni pa dunia, lakini kwangu linaweza kuwa sababu kubwa ya siku kuwa nzuri. Kuna uzuri wa kipekee ndani yako ambao maneno yangu hayawezi kuumaliza.",
+        "Nataka uwe na uhakika kwamba sitaki kuwa mtu wa kukupa ahadi nzuri tu. Nataka matendo yangu yawe ushahidi wa heshima, uaminifu na upendo ninaokuhifadhia.",
+        "Umbali unaweza kututenganisha kwa muda, majukumu yanaweza kutufanya tuwe na shughuli nyingi, lakini mawazo yangu mazuri kuhusu wewe hayapotei kwa sababu ya siku yenye pilikapilika.",
+        "Kila ninapokujua zaidi, najifunza kuwa upendo si kutafuta mtu mkamilifu. Ni kujifunza kumwelewa mtu, kumheshimu na kuendelea kumchagua kwa moyo wa dhati.",
+        "Ningependa tuwe na kumbukumbu nyingi za kucheka, mazungumzo marefu, ndoto tunazojenga pamoja na nyakati ambazo tutatazamana na kujua kuwa tulifanya vizuri kutokukata tamaa.",
+        "Na kama leo hujaambiwa, basi niseme mimi: wewe ni wa thamani, unastahili furaha, unastahili heshima, na unatakiwa kupendwa bila kupoteza utu wako.",
+      ];
 
-    let index = 0;
-    const message = document.getElementById("message");
-    const number = document.getElementById("messageNumber");
+      let index = 0;
+      const message = document.getElementById("message");
+      const number = document.getElementById("messageNumber");
 
-    function displayMessage(nextIndex) {
-      index = (nextIndex + messages.length) % messages.length;
-      message.classList.remove("animate");
-      void message.offsetWidth;
-      message.textContent = messages[index];
-      message.classList.add("animate");
-      number.textContent = `BARUA ${String(index + 1).padStart(2, "0")} — ${messages.length}`;
-    }
+      function displayMessage(nextIndex) {
+        index = (nextIndex + messages.length) % messages.length;
+        message.classList.remove("animate");
+        void message.offsetWidth;
+        message.textContent = messages[index];
+        message.classList.add("animate");
+        number.textContent = `BARUA ${String(index + 1).padStart(2, "0")} — ${messages.length}`;
+      }
 
-    document.getElementById("next").addEventListener("click", () => displayMessage(index + 1));
-    document.getElementById("prev").addEventListener("click", () => displayMessage(index - 1));
-    document.getElementById("random").addEventListener("click", () => {
-      let pick;
-      do { pick = Math.floor(Math.random() * messages.length); } while (pick === index);
-      displayMessage(pick);
-    });
+      document
+        .getElementById("next")
+        .addEventListener("click", () => displayMessage(index + 1));
+      document
+        .getElementById("prev")
+        .addEventListener("click", () => displayMessage(index - 1));
+      document.getElementById("random").addEventListener("click", () => {
+        let pick;
+        do {
+          pick = Math.floor(Math.random() * messages.length);
+        } while (pick === index);
+        displayMessage(pick);
+      });
 
-    // Petals are subtle decorative shapes, not emoji.
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reducedMotion) {
-      setInterval(() => {
-        const petal = document.createElement("span");
-        petal.className = "petal";
-        petal.textContent = "✧";
-        petal.style.left = Math.random() * 100 + "vw";
-        petal.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
-        petal.style.animationDuration = (9 + Math.random() * 7) + "s";
-        document.body.appendChild(petal);
-        setTimeout(() => petal.remove(), 17000);
-      }, 1100);
-    }
-  </script>
-</body>
+      // Petals are subtle decorative shapes, not emoji.
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+      if (!reducedMotion) {
+        setInterval(() => {
+          const petal = document.createElement("span");
+          petal.className = "petal";
+          petal.textContent = "✧";
+          petal.style.left = Math.random() * 100 + "vw";
+          petal.style.setProperty("--drift", Math.random() * 160 - 80 + "px");
+          petal.style.animationDuration = 9 + Math.random() * 7 + "s";
+          document.body.appendChild(petal);
+          setTimeout(() => petal.remove(), 17000);
+        }, 1100);
+      }
+    </script>
+  </body>
 </html>
